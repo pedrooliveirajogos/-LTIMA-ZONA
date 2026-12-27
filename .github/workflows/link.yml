@@ -1,0 +1,16 @@
+on:
+  push:
+    paths: ['.github/workflows/link.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          gh run download 52179036965 -n apk
+          gh release create v1 *.apk --title "Ultima Zona"
